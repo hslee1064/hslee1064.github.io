@@ -34,45 +34,30 @@
   const hashParams = new URLSearchParams((window.location.hash || '').split('?')[1] || '');
   const visitorName = (urlParams.get('name') || hashParams.get('name') || '').trim();
 
-  function openMessageModal(message) {
-    if (!messageModal || !messageModalText) return;
-    messageModalText.textContent = message;
-    messageModal.classList.add('is-open');
-    messageModal.setAttribute('aria-hidden', 'false');
+  function openModal(modal) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeMessageModal() {
-    if (!messageModal) return;
-    messageModal.classList.remove('is-open');
-    messageModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  function openAccountModal() {
-    if (!accountModal) return;
-    accountModal.classList.add('is-open');
-    accountModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeAccountModal() {
-    if (!accountModal) return;
-    accountModal.classList.remove('is-open');
-    accountModal.setAttribute('aria-hidden', 'true');
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
   if (messageModal && messageModalCloseButtons?.length) {
-    messageModalCloseButtons.forEach((btn) => btn.addEventListener('click', closeMessageModal));
+    messageModalCloseButtons.forEach((btn) => btn.addEventListener('click', () => closeModal(messageModal)));
   }
 
   if (accountOpenButton) {
-    accountOpenButton.addEventListener('click', openAccountModal);
+    accountOpenButton.addEventListener('click', () => openModal(accountModal));
   }
 
   if (accountModal && accountCloseButtons?.length) {
-    accountCloseButtons.forEach((btn) => btn.addEventListener('click', closeAccountModal));
+    accountCloseButtons.forEach((btn) => btn.addEventListener('click', () => closeModal(accountModal)));
   }
 
   if (personalMessageEl && visitorName) {
@@ -80,7 +65,8 @@
     const mappedMessage = messageMap[visitorName];
     if (mappedMessage) {
       personalMessageEl.textContent = mappedMessage;
-      openMessageModal(mappedMessage);
+      if (messageModalText) messageModalText.textContent = mappedMessage;
+      openModal(messageModal);
     } else {
       messageSection?.remove();
       messageModal?.remove();

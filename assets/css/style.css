@@ -280,7 +280,7 @@ main {
   background: #fff;
   border-radius: 20px;
   padding: 24px;
-  width: min(420px, 88vw);
+  width: min(500px, 94vw);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
   border: 1px solid var(--border);
   display: grid;
@@ -355,6 +355,15 @@ main {
   min-width: 160px;
 }
 
+.account-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
 .account-list {
   display: grid;
   gap: 10px;
@@ -379,6 +388,12 @@ main {
 
 .account-name {
   font-weight: 600;
+}
+
+.account-relation {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .account-bank {
@@ -406,44 +421,46 @@ main {
 }
 
 #account-modal .account {
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   text-align: left;
   gap: 6px;
+  padding: 12px 16px;
 }
 
 #account-modal .account-actions {
-  align-items: center;
   flex-direction: row;
-  width: auto;
-  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+#account-modal .account-bank {
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 4.5em;
+}
+
+#account-modal .account-bank::after {
+  content: "·";
+  margin-left: 6px;
+  color: var(--border);
 }
 
 #account-modal .account-number {
-  font-family: inherit;
-  white-space: nowrap;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex: 1;
 }
 
 #account-modal .account-copy {
   width: auto;
-}
-
-#account-modal .account > div {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-#account-modal .account-name,
-#account-modal .account-bank {
-  margin: 0;
-}
-
-#account-modal .account-bank {
-  margin-right: 0;
-  font-size: 14px;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 12px;
 }
 
 #account-modal .account-number {
